@@ -4,12 +4,13 @@
 #include <sstream>
 #include <string>
 
-Ground::Ground(Shader &shader)
-    : Ground(shader, 50, 50, 0, 0, (Vector3){0.0f, 0.0f, 0.0f}) {}
+Ground::Ground(Shader &shader, std::shared_ptr<Texture2D> &grass)
+    : Ground(shader, 50, 50, 0, 0, (Vector3){0.0f, 0.0f, 0.0f}, grass) {}
 
 Ground::Ground(Shader &shader, int width, int length, int xIdx, int zIdx,
-               Vector3 origin)
-    : Object{shader}, meshWidth{width}, meshLength{length}, origin{origin} {
+               Vector3 origin, std::shared_ptr<Texture2D> &grassref)
+    : Object{shader}, meshWidth{width}, meshLength{length}, origin{origin},
+      grass{grassref} {
   // https://www.raylib.com/examples/shaders/loader.html?name=shaders_vertex_displacement
   this->setShader(shader);
   assert(IsShaderValid(shader));
@@ -24,18 +25,22 @@ Ground::Ground(Shader &shader, int width, int length, int xIdx, int zIdx,
       texWidth, texLength, xIdx * texWidth, zIdx * texLength, 1.0f));
   assert(IsImageValid(*perlinNoiseImage));
 
+  // FIXME: still loads dups because every new instance doesn't have the ptr
   // load grass texture
   if (grass == nullptr || !IsTextureValid(*grass)) {
+    std::cout << "intializing grass texture" << std::endl;
     Image grassImg = LoadImage("./grass.png");
-    grass = std::make_shared<Texture2D>(LoadTextureFromImage(grassImg));
+    grassref = std::make_shared<Texture2D>(LoadTextureFromImage(grassImg));
     UnloadImage(grassImg);
   }
+
+  std::cout << "grass is now " << grass << std::endl;
 
   this->initModel(*perlinNoiseImage);
   this->initPlaneHeights(*perlinNoiseImage, 10);
 }
 
-Ground::Ground(const Ground &other) : Object(other.shader) {
+Ground::Ground(const Ground &other) : Object(other.shader), grass{other.grass} {
   planeModel = nullptr;
   planeMesh = nullptr;
   perlinNoiseImage = nullptr;
@@ -49,7 +54,6 @@ Ground::Ground(const Ground &other) : Object(other.shader) {
   meshLength = other.meshLength;
   origin = other.origin;
   texture = other.texture;
-  grass = other.grass;
 }
 
 Ground &Ground::operator=(Ground &&other) {

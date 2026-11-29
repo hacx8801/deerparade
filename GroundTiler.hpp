@@ -10,7 +10,7 @@ class GroundTile {
 
 public:
   GroundTile(int width, int length, int xIdx, int zIdx, Vector3 origin,
-             Shader &shader);
+             Shader &shader, std::shared_ptr<Texture2D> &grass);
   const Vector3 &getOrigin() const;
   Ground tile;
   Vector3 origin;
@@ -51,6 +51,7 @@ private:
   // = meshLength * arrayWidth
   const int zExtent;
   std::vector<std::unique_ptr<GroundTile>> tiles;
+  std::shared_ptr<Texture2D> grass;
 
   // determines which tile upon which the player is standing
   // after determining the tile, we convert the global player

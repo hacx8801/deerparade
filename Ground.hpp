@@ -10,9 +10,9 @@
 
 class Ground : public Object {
 public:
-  Ground(Shader &shader);
+  Ground(Shader &shader, std::shared_ptr<Texture2D> &grass);
   Ground(Shader &shader, int width, int length, int xIdx, int zIdx,
-         Vector3 origin);
+         Vector3 origin, std::shared_ptr<Texture2D> &grass);
   Ground(const Ground &other);
   Ground &operator=(Ground &&ground);
   void unloadResources();
@@ -25,12 +25,12 @@ private:
   std::unique_ptr<Model> planeModel;
   std::unique_ptr<Mesh> planeMesh;
   std::unique_ptr<Image> perlinNoiseImage;
-  std::shared_ptr<Texture2D> grass;
   std::vector<float> planeHeights;
   int meshWidth;
   int meshLength;
   Texture2D texture;
   Vector3 origin;
+  std::shared_ptr<Texture2D> &grass;
 
   int leastGreaterTwo(int n);
   void drawPlaneHeights(int width, int height, int numSamples) const;

@@ -22,9 +22,9 @@ GROUNDTILER_H_	GroundTiler.hpp	2;"	d
 GROUND_H_	Ground.hpp	2;"	d
 GenerateTerrainArray	main.cpp	/^void GenerateTerrainArray(std::vector<Vector3> &arr, int arrSize, int width,$/;"	f
 GetRandom	main.cpp	/^float GetRandom(unsigned int scalar) {$/;"	f
-Ground	Ground.cpp	/^Ground::Ground(Shader &shader)$/;"	f	class:Ground
 Ground	Ground.cpp	/^Ground::Ground(Shader &shader, int width, int length, int xIdx, int zIdx,$/;"	f	class:Ground
-Ground	Ground.cpp	/^Ground::Ground(const Ground &other) : Object(other.shader) {$/;"	f	class:Ground
+Ground	Ground.cpp	/^Ground::Ground(Shader &shader, std::shared_ptr<Texture2D> &grass)$/;"	f	class:Ground
+Ground	Ground.cpp	/^Ground::Ground(const Ground &other) : Object(other.shader), grass{other.grass} {$/;"	f	class:Ground
 Ground	Ground.hpp	/^class Ground : public Object {$/;"	c
 GroundTile	GroundTiler.cpp	/^GroundTile::GroundTile(int width, int length, int xIdx, int zIdx,$/;"	f	class:GroundTile
 GroundTile	GroundTiler.hpp	/^class GroundTile {$/;"	c
@@ -69,7 +69,8 @@ getOrigin	Ground.cpp	/^const Vector3 &Ground::getOrigin() const { return this->o
 getOrigin	GroundTiler.cpp	/^const Vector3 &GroundTile::getOrigin() const { return this->tile.getOrigin(); }$/;"	f	class:GroundTile
 getPosition	Object.cpp	/^Vector3 Object::getPosition() const { return this->position; }$/;"	f	class:Object
 getShader	Object.cpp	/^Shader &Object::getShader() const { return this->shader; }$/;"	f	class:Object
-grass	Ground.hpp	/^  std::shared_ptr<Texture2D> grass;$/;"	m	class:Ground
+grass	Ground.hpp	/^  std::shared_ptr<Texture2D>& grass;$/;"	m	class:Ground
+grass	GroundTiler.hpp	/^  std::shared_ptr<Texture2D> grass;$/;"	m	class:GroundTiler
 headLerp	main.cpp	/^static float headLerp = STAND_HEIGHT;$/;"	v	file:
 headTimer	main.cpp	/^static float headTimer = 0.0f;$/;"	v	file:
 initModel	Ground.cpp	/^void Ground::initModel(Image &perlinNoiseImage) {$/;"	f	class:Ground

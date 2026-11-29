@@ -1,12 +1,15 @@
 #include "GroundTiler.hpp"
 #include <algorithm>
+#include <iostream>
 
 /* GroundTile class member implementations */
 GroundTile::GroundTile(int width, int length, int xIdx, int zIdx,
-                       Vector3 origin, Shader &shader)
-    : tile{Ground(shader, width, length, xIdx, zIdx, origin)}, origin{origin},
-      startX{origin.x - (width / 2.0f)}, endX{origin.x + (width / 2.0f)},
-      startY{origin.y - (length / 2.0f)}, endY{origin.y + (length / 2.0f)} {}
+                       Vector3 origin, Shader &shader,
+                       std::shared_ptr<Texture2D> &grass)
+    : tile{Ground(shader, width, length, xIdx, zIdx, origin, grass)},
+      origin{origin}, startX{origin.x - (width / 2.0f)},
+      endX{origin.x + (width / 2.0f)}, startY{origin.y - (length / 2.0f)},
+      endY{origin.y + (length / 2.0f)} {}
 
 const Vector3 &GroundTile::getOrigin() const { return this->tile.getOrigin(); }
 
@@ -35,8 +38,10 @@ GroundTiler::GroundTiler(Shader &shader, int width, int length)
       origin.x += startPos.x;
       origin.z += startPos.z;
 
+      std::cout << "but out here grassptr is " << grass << std::endl;
+
       this->tiles.emplace_back(std::make_unique<GroundTile>(
-          GroundTile(meshWidth, meshLength, x, z, origin, shader)));
+          GroundTile(meshWidth, meshLength, x, z, origin, shader, grass)));
     }
   }
 }
