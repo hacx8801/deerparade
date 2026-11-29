@@ -23,12 +23,12 @@ OPTIONS_DEBUG = -Og -Wall -Wextra -Wpedantic -Wcast-align -Wcast-qual \
 -fasynchronous-unwind-tables
 
 PROGRAM = main.out
-CFILES = main.cpp World.cpp Object.cpp Ground.cpp GroundTiler.cpp
+CFILES = main.cpp World.cpp Object.cpp Ground.cpp GroundTiler.cpp Plants.cpp
 # HPPFILES = list.h
 LD_FLAGS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -g
 
 debug: $(CFILES) $(HFILES)
-	$(COMPILER) $(OPTIONS_DEBUG) $(CFILES) -o $(PROGRAM) $(LD_FLAGS) 
+	$(COMPILER) $(OPTIONS_DEBUG) $(CFILES) -o $(PROGRAM) $(LD_FLAGS)
 
 release: $(CFILES) $(HFILES)
 	$(COMPILER) $(OPTIONS_RELEASE) $(CFILES) -o $(PROGRAM) $(LD_FLAGS)
