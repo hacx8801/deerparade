@@ -54,6 +54,7 @@ WORLD_H_	World.hpp	2;"	d
 World	World.hpp	/^class World : public Object {$/;"	c
 add	World.cpp	/^void World::add(std::unique_ptr<Object> object) {$/;"	f	class:World
 arrayWidth	GroundTiler.hpp	/^  const int arrayWidth;$/;"	m	class:GroundTiler
+brick	main.cpp	/^Image brick = LoadImage(".\/brick.png");$/;"	v
 camera	Plants.hpp	/^  const Camera &camera;$/;"	m	class:Plants
 checkValidTreePlacement	Plants.cpp	/^bool Plants::checkValidTreePlacement(const Vector3 &oldPos,$/;"	f	class:Plants
 dir	main.cpp	/^  Vector3 dir;$/;"	m	struct:__anon1	file:
@@ -63,6 +64,7 @@ draw	Plants.cpp	/^void Plants::draw() const {$/;"	f	class:Plants
 draw	World.cpp	/^void World::draw() const {$/;"	f	class:World
 drawPlaneHeights	Ground.cpp	/^void Ground::drawPlaneHeights(int width, int height, int numSamples) const {$/;"	f	class:Ground
 drawTreeLocations	Plants.cpp	/^void Plants::drawTreeLocations($/;"	f	class:Plants
+drawWalls	main.cpp	/^void drawWalls(Shader &shader, Texture &texBrick, float width, float length,$/;"	f
 endX	GroundTiler.hpp	/^  const float endX;$/;"	m	class:GroundTile
 endY	GroundTiler.hpp	/^  const float endY;$/;"	m	class:GroundTile
 fsPath	GroundTiler.hpp	/^  const std::string fsPath;$/;"	m	class:GroundTiler

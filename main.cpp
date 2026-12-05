@@ -61,6 +61,61 @@ float GetRandom(unsigned int scalar);
 void GenerateTerrainArray(std::vector<Vector3> &arr, int arrSize, int width,
                           int height);
 
+Image brick = LoadImage("./brick.png");
+void drawWalls(Shader &shader, Texture &texBrick, float width, float length,
+               float height) {
+  if (!IsShaderValid(shader)) {
+    shader = LoadShader(NULL, "wall_shader_fs.glsl");
+  }
+  if (!IsTextureValid(texBrick)) {
+    texBrick = LoadTextureFromImage(brick); // Our billboard
+  }
+
+  const std::vector<Vector3> points = {{-width / 2.0f, 0, length / 2.0f},
+                                       {-width / 2.0f, height, length / 2.0f},
+                                       {width / 2.0f, 0, length / 2.0f},
+                                       {width / 2.0f, height, length / 2.0f}};
+
+  BeginShaderMode(shader);
+  rlActiveTextureSlot(0);
+  /* rlEnableTexture(texBrick.id); */
+
+  int loc = GetShaderLocation(shader, "brick");
+
+  int pointCount = points.size();
+
+  SetShaderValueTexture(shader, loc, texBrick);
+
+  if (pointCount < 3)
+    return; // Security check
+
+  rlBegin(RL_TRIANGLES);
+
+  for (int i = 2; i < pointCount; i++) {
+    if ((i % 2) == 0) {
+      rlTexCoord2f(1, 1);
+      rlVertex3f(points[i].x, points[i].y, points[i].z);
+
+      rlTexCoord2f(0, 1);
+      rlVertex3f(points[i - 2].x, points[i - 2].y, points[i - 2].z);
+
+      rlTexCoord2f(0, 0);
+      rlVertex3f(points[i - 1].x, points[i - 1].y, points[i - 1].z);
+    } else {
+      rlTexCoord2f(1, 0);
+      rlVertex3f(points[i].x, points[i].y, points[i].z);
+      rlTexCoord2f(1, 1);
+      rlVertex3f(points[i - 1].x, points[i - 1].y, points[i - 1].z);
+      rlTexCoord2f(0, 0);
+      rlVertex3f(points[i - 2].x, points[i - 2].y, points[i - 2].z);
+    }
+  }
+  rlEnd();
+
+  EndShaderMode();
+  /* UnloadImage(brick); */
+}
+
 int main(void) {
   // initialize data
   const int screenWidth = 1600;
@@ -98,6 +153,11 @@ int main(void) {
 
   std::vector<Vector3> terrain;
   GenerateTerrainArray(terrain, arrSize, width, height);
+
+  Shader brickShader = LoadShader(NULL, "wall_shader_fs.glsl");
+
+  Image brick = LoadImage("./brick.png");
+  Texture brickTex = LoadTextureFromImage(brick); // Our billboard
 
   // billboard testing
   Image tree = LoadImage("./tree.png");
@@ -170,6 +230,7 @@ int main(void) {
 
     DrawLevel(ground, terrain, arrSize);
     plants.draw();
+    drawWalls(brickShader, brickTex, 50, 50, 20);
 
     EndMode3D();
 
