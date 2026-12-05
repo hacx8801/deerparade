@@ -38,7 +38,7 @@ GroundTiler::GroundTiler(Shader &shader, int width, int length)
       origin.x += startPos.x;
       origin.z += startPos.z;
 
-      std::cout << "but out here grassptr is " << grass << std::endl;
+      /* std::cout << "but out here grassptr is " << grass << std::endl; */
 
       this->tiles.emplace_back(std::make_unique<GroundTile>(
           GroundTile(meshWidth, meshLength, x, z, origin, shader, grass)));

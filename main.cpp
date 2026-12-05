@@ -101,7 +101,6 @@ int main(void) {
 
   // billboard testing
   Image tree = LoadImage("./tree.png");
-  ImageResize(&tree, tree.width * 3, tree.height * 3);
 
   Texture texBillboard = LoadTextureFromImage(tree); // Our billboard
 
@@ -195,6 +194,13 @@ int main(void) {
   if (IsShaderValid(shader)) {
     UnloadShader(shader);
   }
+
+  if (IsShaderValid(shader)) {
+    UnloadShader(treeShader);
+  }
+
+  UnloadTexture(texBillboard);
+  UnloadImage(tree);
 
   CloseWindow();
 

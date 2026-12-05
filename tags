@@ -75,7 +75,7 @@ getOrigin	Ground.cpp	/^const Vector3 &Ground::getOrigin() const { return this->o
 getOrigin	GroundTiler.cpp	/^const Vector3 &GroundTile::getOrigin() const { return this->tile.getOrigin(); }$/;"	f	class:GroundTile
 getPosition	Object.cpp	/^Vector3 Object::getPosition() const { return this->position; }$/;"	f	class:Object
 getShader	Object.cpp	/^Shader &Object::getShader() const { return this->shader; }$/;"	f	class:Object
-grass	Ground.hpp	/^  std::shared_ptr<Texture2D>& grass;$/;"	m	class:Ground
+grass	Ground.hpp	/^  std::shared_ptr<Texture2D> &grass;$/;"	m	class:Ground
 grass	GroundTiler.hpp	/^  std::shared_ptr<Texture2D> grass;$/;"	m	class:GroundTiler
 ground	Plants.hpp	/^  GroundTiler &ground;$/;"	m	class:Plants
 headLerp	main.cpp	/^static float headLerp = STAND_HEIGHT;$/;"	v	file:

@@ -34,7 +34,7 @@ Ground::Ground(Shader &shader, int width, int length, int xIdx, int zIdx,
     UnloadImage(grassImg);
   }
 
-  std::cout << "grass is now " << grass << std::endl;
+  /* std::cout << "grass is now " << grass << std::endl; */
 
   this->initModel(*perlinNoiseImage);
   this->initPlaneHeights(*perlinNoiseImage, 10);
@@ -89,6 +89,9 @@ void Ground::unloadResources() {
   /*   this->shader.id = -1; */
   /* } */
   UnloadModel(*(this->planeModel));
+  if (IsImageValid(*perlinNoiseImage)) {
+    UnloadImage(*perlinNoiseImage);
+  }
 }
 
 void Ground::draw() const {
