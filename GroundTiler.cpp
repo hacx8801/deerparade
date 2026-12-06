@@ -4,7 +4,7 @@
 
 /* GroundTile class member implementations */
 GroundTile::GroundTile(int width, int length, int xIdx, int zIdx,
-                       Vector3 origin, Shader &shader,
+                       Vector3 origin, const Shader &shader,
                        std::shared_ptr<Texture2D> &grass)
     : tile{Ground(shader, width, length, xIdx, zIdx, origin, grass)},
       origin{origin}, startX{origin.x - (width / 2.0f)},
@@ -15,9 +15,9 @@ const Vector3 &GroundTile::getOrigin() const { return this->tile.getOrigin(); }
 
 /* GroundTiler class member implementations */
 
-GroundTiler::GroundTiler(Shader &shader)
+GroundTiler::GroundTiler(const Shader &shader)
     : GroundTiler(shader, DEFAULT_WIDTH, DEFAULT_LENGTH) {}
-GroundTiler::GroundTiler(Shader &shader, int width, int length)
+GroundTiler::GroundTiler(const Shader &shader, int width, int length)
     : Object{shader}, meshWidth{width}, meshLength{length}, arrayWidth{5},
       xExtent{meshWidth * arrayWidth}, zExtent{meshLength * arrayWidth} {
   // get the world coordinate offset for the top left of the tile grid

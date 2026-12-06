@@ -10,8 +10,8 @@
 
 class Ground : public Object {
 public:
-  Ground(Shader &shader, std::shared_ptr<Texture2D> &grass);
-  Ground(Shader &shader, int width, int length, int xIdx, int zIdx,
+  Ground(const Shader &shader, std::shared_ptr<Texture2D> &grass);
+  Ground(const Shader &shader, int width, int length, int xIdx, int zIdx,
          Vector3 origin, std::shared_ptr<Texture2D> &grass);
   Ground(const Ground &other);
   Ground &operator=(Ground &&ground);

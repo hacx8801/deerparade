@@ -10,7 +10,7 @@ class GroundTile {
 
 public:
   GroundTile(int width, int length, int xIdx, int zIdx, Vector3 origin,
-             Shader &shader, std::shared_ptr<Texture2D> &grass);
+             const Shader &shader, std::shared_ptr<Texture2D> &grass);
   const Vector3 &getOrigin() const;
   Ground tile;
   Vector3 origin;
@@ -24,8 +24,8 @@ public:
 // tiles ground objects based on player position
 class GroundTiler : public Object {
 public:
-  GroundTiler(Shader &shader);
-  GroundTiler(Shader &shader, int width, int length);
+  GroundTiler(const Shader &shader);
+  GroundTiler(const Shader &shader, int width, int length);
   void unloadResources();
   void draw() const override;
   Vector3 touchesGround(Vector3 objectPos) const;

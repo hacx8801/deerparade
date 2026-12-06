@@ -1,8 +1,8 @@
 #include "Plants.hpp"
 #include <algorithm>
 
-Plants::Plants(Shader &shader, GroundTiler &ground, const Texture &texture,
-               const Camera &camera)
+Plants::Plants(const Shader &shader, GroundTiler &ground,
+               const Texture &texture, const Camera &camera)
     : Object{shader}, ground{ground}, xMax{ground.getMaxX()},
       zMax{ground.getMaxZ()}, MAX_TREES{200}, TREE_DENSITY{100},
       texTree{texture}, camera{camera} {
@@ -63,7 +63,7 @@ float Plants::getDistance(float x1, float z1, float x2, float z2) const {
 void Plants::drawTreeLocations(
     const Texture &texTree,
     const std::vector<std::pair<Vector3, float>> &positions,
-    const Camera &camera, Shader &treeShader) const {
+    const Camera &camera, const Shader &treeShader) const {
 
   int len = positions.size();
   /* for (int i = 0; i < len; i++) { */

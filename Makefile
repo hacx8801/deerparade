@@ -23,8 +23,9 @@ OPTIONS_DEBUG = -Og -Wall -Wextra -Wpedantic -Wcast-align -Wcast-qual \
 -fasynchronous-unwind-tables
 
 PROGRAM = main.out
-CFILES = main.cpp World.cpp Object.cpp Ground.cpp GroundTiler.cpp Plants.cpp
-# HPPFILES = list.h
+CFILES = main.cpp World.cpp Object.cpp Ground.cpp GroundTiler.cpp Plants.cpp \
+				 ShaderWrapper.cpp
+
 LD_FLAGS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -g
 
 debug: $(CFILES) $(HFILES)

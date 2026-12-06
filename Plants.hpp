@@ -7,7 +7,7 @@
 
 class Plants : public Object {
 public:
-  Plants(Shader &shader, GroundTiler &ground, const Texture &texTree,
+  Plants(const Shader &shader, GroundTiler &ground, const Texture &texTree,
          const Camera &camera);
 
   int randInRange(int min, int max);
@@ -24,7 +24,7 @@ public:
   void
   drawTreeLocations(const Texture &texTree,
                     const std::vector<std::pair<Vector3, float>> &positions,
-                    const Camera &camera, Shader &treeShader) const;
+                    const Camera &camera, const Shader &treeShader) const;
   virtual void draw() const override;
 
 private:

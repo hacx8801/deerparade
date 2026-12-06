@@ -4,10 +4,10 @@
 #include <sstream>
 #include <string>
 
-Ground::Ground(Shader &shader, std::shared_ptr<Texture2D> &grass)
+Ground::Ground(const Shader &shader, std::shared_ptr<Texture2D> &grass)
     : Ground(shader, 50, 50, 0, 0, (Vector3){0.0f, 0.0f, 0.0f}, grass) {}
 
-Ground::Ground(Shader &shader, int width, int length, int xIdx, int zIdx,
+Ground::Ground(const Shader &shader, int width, int length, int xIdx, int zIdx,
                Vector3 origin, std::shared_ptr<Texture2D> &grassref)
     : Object{shader}, meshWidth{width}, meshLength{length}, origin{origin},
       grass{grassref} {
