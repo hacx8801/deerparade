@@ -24,7 +24,7 @@ OPTIONS_DEBUG = -Og -Wall -Wextra -Wpedantic -Wcast-align -Wcast-qual \
 
 PROGRAM = main.out
 CFILES = main.cpp World.cpp Object.cpp Ground.cpp GroundTiler.cpp Plants.cpp \
-				 ShaderWrapper.cpp
+				 ShaderWrapper.cpp Walls.cpp
 
 LD_FLAGS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -g
 

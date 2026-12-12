@@ -55,6 +55,7 @@ ShaderWrapper	ShaderWrapper.hpp	/^class ShaderWrapper {$/;"	c
 TREE_DENSITY	Plants.hpp	/^  const int TREE_DENSITY;$/;"	m	class:Plants
 UpdateBody	main.cpp	/^void UpdateBody(Body *body, float rot, char side, char forward,$/;"	f
 UpdateCameraFPS	main.cpp	/^void UpdateCameraFPS(Camera *camera) {$/;"	f
+WALLS_H_	Walls.hpp	2;"	d
 WORLD_H_	World.hpp	2;"	d
 World	World.hpp	/^class World : public Object {$/;"	c
 add	World.cpp	/^void World::add(std::unique_ptr<Object> object) {$/;"	f	class:World
@@ -68,7 +69,8 @@ draw	Plants.cpp	/^void Plants::draw() const {$/;"	f	class:Plants
 draw	World.cpp	/^void World::draw() const {$/;"	f	class:World
 drawPlaneHeights	Ground.cpp	/^void Ground::drawPlaneHeights(int width, int height, int numSamples) const {$/;"	f	class:Ground
 drawTreeLocations	Plants.cpp	/^void Plants::drawTreeLocations($/;"	f	class:Plants
-drawWalls	main.cpp	/^void drawWalls(const std::vector<Vector3> &points, const ShaderWrapper &shader,$/;"	f
+drawWall	Walls.cpp	/^void drawWall(const std::vector<Vector3> &points, const ShaderWrapper &shader,$/;"	f
+drawWallList	Walls.cpp	/^void drawWallList(std::vector<std::vector<Vector3>> wallList,$/;"	f
 endX	GroundTiler.hpp	/^  const float endX;$/;"	m	class:GroundTile
 endY	GroundTiler.hpp	/^  const float endY;$/;"	m	class:GroundTile
 fsName	ShaderWrapper.hpp	/^  char *fsName;$/;"	m	class:ShaderWrapper
@@ -91,6 +93,7 @@ headTimer	main.cpp	/^static float headTimer = 0.0f;$/;"	v	file:
 initModel	Ground.cpp	/^void Ground::initModel(Image &perlinNoiseImage) {$/;"	f	class:Ground
 initPlaneHeights	Ground.cpp	/^void Ground::initPlaneHeights(const Image &perlinNoiseImage,$/;"	f	class:Ground
 initTreeLocations	Plants.cpp	/^void Plants::initTreeLocations($/;"	f	class:Plants
+initWallList	Walls.cpp	/^void initWallList(std::vector<std::vector<Vector3>> &wallList, float wallWidth,$/;"	f
 isDrawn	GroundTiler.hpp	/^  bool isDrawn;$/;"	m	class:GroundTile
 isGrounded	main.cpp	/^  bool isGrounded;$/;"	m	struct:__anon1	file:
 lean	main.cpp	/^static Vector2 lean = {0};$/;"	v	file:

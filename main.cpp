@@ -2,7 +2,7 @@
 #include "GroundTiler.hpp"
 #include "Plants.hpp"
 #include "ShaderWrapper.hpp"
-#include <algorithm>
+#include "Walls.hpp"
 #include <ctime>
 #include <iostream>
 #include <raylib.h>
@@ -62,56 +62,6 @@ float GetRandom(unsigned int scalar);
 void GenerateTerrainArray(std::vector<Vector3> &arr, int arrSize, int width,
                           int height);
 
-void drawWalls(const std::vector<Vector3> &points, const ShaderWrapper &shader,
-               Texture &texBrick, float width, float length, float height) {
-
-  BeginShaderMode(shader.get());
-  rlActiveTextureSlot(0);
-  rlEnableTexture(texBrick.id);
-
-  int loc = GetShaderLocation(shader.get(), "brick");
-
-  int pointCount = points.size();
-
-  SetShaderValueTexture(shader.get(), loc, texBrick);
-
-  if (pointCount < 3)
-    return; // Security check
-
-  rlBegin(RL_TRIANGLES);
-
-  float wallLength = fabs(points.at(0).x - points.at(2).x);
-  const float TEX_WIDTH = 5.0f;
-  const float endTexCoord = wallLength / TEX_WIDTH;
-
-  float wallHeight = fabs(points.at(0).y - points.at(1).y);
-  const float TEX_HEIGHT = 5.0f;
-  const float botTexCoord = wallHeight / TEX_HEIGHT;
-
-  for (int i = 2; i < pointCount; i++) {
-    if ((i % 2) == 0) {
-      rlTexCoord2f(endTexCoord, botTexCoord);
-      rlVertex3f(points[i].x, points[i].y, points[i].z);
-
-      rlTexCoord2f(0, botTexCoord);
-      rlVertex3f(points[i - 2].x, points[i - 2].y, points[i - 2].z);
-
-      rlTexCoord2f(0, 0);
-      rlVertex3f(points[i - 1].x, points[i - 1].y, points[i - 1].z);
-    } else {
-      rlTexCoord2f(endTexCoord, 0);
-      rlVertex3f(points[i].x, points[i].y, points[i].z);
-      rlTexCoord2f(endTexCoord, botTexCoord);
-      rlVertex3f(points[i - 1].x, points[i - 1].y, points[i - 1].z);
-      rlTexCoord2f(0, 0);
-      rlVertex3f(points[i - 2].x, points[i - 2].y, points[i - 2].z);
-    }
-  }
-  rlEnd();
-
-  EndShaderMode();
-}
-
 void unloadShaders(std::vector<ShaderWrapper> &shaders) {
   const int LEN = shaders.size();
 
@@ -167,14 +117,6 @@ int main(void) {
 
   Image brick = LoadImage("./brick.png");
   Texture brickTex = LoadTextureFromImage(brick); // Our billboard
-  const float wallLength = 50.0f;
-  const float wallWidth = 50.0f;
-  const float wallHeight = 20.0f;
-  const std::vector<Vector3> points = {
-      {-wallWidth / 2.0f, 0, wallLength / 2.0f},
-      {-wallWidth / 2.0f, wallHeight, wallLength / 2.0f},
-      {wallWidth / 2.0f, 0, wallLength / 2.0f},
-      {wallWidth / 2.0f, wallHeight, wallLength / 2.0f}};
 
   // billboard testing
   Image tree = LoadImage("./tree.png");
@@ -192,6 +134,13 @@ int main(void) {
   GroundTiler ground = GroundTiler(shaders.at(groundShaderIdx).get());
 
   Plants plants = Plants(treeShader, ground, texBillboard, camera);
+
+  const float wallLength = ground.getMaxZ();
+  const float wallWidth = ground.getMaxX();
+  const float wallHeight = 10.0f;
+  std::vector<std::vector<Vector3>> wallList;
+
+  initWallList(wallList, wallWidth, wallLength, wallHeight);
 
   // main game loop
   while (!WindowShouldClose()) {
@@ -250,7 +199,9 @@ int main(void) {
 
     DrawLevel(ground, terrain, arrSize);
     plants.draw();
-    drawWalls(points, shaders.at(brickShaderIdx), brickTex, 50, 50, 10);
+
+    drawWallList(wallList, shaders.at(brickShaderIdx), brickTex, wallWidth,
+                 wallLength, wallHeight);
 
     EndMode3D();
 
